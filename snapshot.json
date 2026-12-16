@@ -1,0 +1,13 @@
+{
+  "repository": "l-pommeret/tgl-data-texts-8454-v1",
+  "base": "https://lucpommeret.com/tgl-data-texts-8454-v1",
+  "commit": "dd7b491849d3fc3d3c95106574de5317e3b577fb",
+  "release": "2.3.0+sha256.caf16cb344e202b9",
+  "digests": {
+    "index": "515ca526e3fb115a5a57233388efd78d4e7dd510f802fb8d5ca5f7a6c6f7e5cb",
+    "texts": "cca61796d9d3059e8a0f70ffd86e9a7b58906cdac870beb0d6324fb58bb19d2c",
+    "soter": "6b57c67c7d8fbe03927ba18b3a34b7735fa133268a7bac6f781dc00974227549",
+    "syntax": "9e6f30f917d1a576f8ae73d84b3a983a344aac8685b0786653b7bad4775b7d0b",
+    "syntax-b": "8ba05ca7ee54f44207ccf5ed0c6946eaa8bc61b5ae6f044ab81626996bad3b1b"
+  }
+}

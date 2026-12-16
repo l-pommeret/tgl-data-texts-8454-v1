@@ -1,9 +1,10 @@
-name: Publier les données vérifiées
+name: Publier les textes et les index vérifiés
 on: workflow_dispatch
 permissions:
   contents: read
   pages: write
   id-token: write
+concurrency: publication-pages
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -14,10 +15,17 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - id: version
+        run: |
+          sha=$(jq -er '.commit | select(test("^[a-f0-9]{40}$"))' snapshot.json)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
         with:
-          node-version: 24.21.0
-      - run: node mirror.mjs
+          ref: ${{ steps.version.outputs.sha }}
+          path: corpus
+          persist-credentials: false
+      - name: Vérifier les cinq inventaires et assembler Pages
+        run: node assemble.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
