@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "releaseId": "2.3.0+sha256.caf16cb344e202b9",
+  "soterGeneratedAt": "2026-10-10T14:48:26Z",
+  "shardCount": 256,
+  "documents": 8454,
+  "lemmas": 305643,
+  "annotatedTokens": 81931541
+}
