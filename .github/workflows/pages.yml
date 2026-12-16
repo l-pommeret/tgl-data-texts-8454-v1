@@ -2,6 +2,7 @@ name: Publier les données vérifiées
 on: workflow_dispatch
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 jobs:
@@ -11,16 +12,21 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24.21.0
-      - run: node mirror.mjs
+      - name: Reprendre l’archive vérifiée du même dépôt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/l-pommeret/tgl-data-texts-8454-v1/actions/artifacts/16952044814/zip > lecture.zip
+          echo "40717d71ec68901b115d9867807ce934acfabd4d3a2628d40f92adc601cbcc9c  lecture.zip" | sha256sum -c -
+          mkdir site
+          unzip -p lecture.zip artifact.tar | tar -xf - -C site
+          cd site
+          echo "cca61796d9d3059e8a0f70ffd86e9a7b58906cdac870beb0d6324fb58bb19d2c  SHA256SUMS" | sha256sum -c -
+          sha256sum --quiet -c SHA256SUMS
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - run: sleep 15
       - id: deployment
         uses: actions/deploy-pages@v4
