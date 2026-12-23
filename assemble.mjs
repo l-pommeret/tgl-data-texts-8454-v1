@@ -8,8 +8,8 @@ import assert from "node:assert/strict";
 const { release, digests, editions } = JSON.parse(readFileSync("snapshot.json"));
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
 // Pages plafonne à un gigaoctet. Ce qui se lit rarement reste au dépôt, à son
-// commit : anciens lots d'annotations, phrases analysées, index complet.
-const REPOSITORY_ONLY = /^(?:syntax\/|soter\/|sentences\/|search-index\/shard-)/;
+// commit : anciens lots d'annotations, phrases analysées, index des couples.
+const REPOSITORY_ONLY = /^(?:syntax\/|soter\/|sentences\/|postings\/|search-hot\/|search-index\/shard-)/;
 const seen = new Set();
 const pages = [];
 let size = 0;

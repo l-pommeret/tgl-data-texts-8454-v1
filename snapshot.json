@@ -11,10 +11,11 @@
     "syntax-b": "8ba05ca7ee54f44207ccf5ed0c6946eaa8bc61b5ae6f044ab81626996bad3b1b"
   },
   "editions": {
-    "commit": "e8657592a2bc2eda04f9718858ebbf713584c74d",
+    "commit": "1ab0065e5924aca355f799c2219942df39212f3d",
     "digests": {
       "annotations": "aef80ea9a426bb6d053d34d0f0fc4e3f38fdbc0ac9214b7df7ad0bd1388a53c2",
-      "data": "fbc39e2d07bf7788d4a3ddf0ee03c3b4037bc65b06a494f2487b15ed45704ed2",
+      "data": "f82c1d5fe2a315e48ff539078cdeaae1a2389aadb67a6f6aca5e1a4895019125",
+      "postings": "5f5b9cc0ef1bcad19c1bb0650c84f721ececaf146d05bb379a6a290f78ac229f",
       "sentences": "201650a89c7ef306aec79883edf26452aeb79d887083a5579d724b09fd4cac94"
     }
   }
