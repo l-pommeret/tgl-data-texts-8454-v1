@@ -9,5 +9,13 @@
     "soter": "6b57c67c7d8fbe03927ba18b3a34b7735fa133268a7bac6f781dc00974227549",
     "syntax": "9e6f30f917d1a576f8ae73d84b3a983a344aac8685b0786653b7bad4775b7d0b",
     "syntax-b": "8ba05ca7ee54f44207ccf5ed0c6946eaa8bc61b5ae6f044ab81626996bad3b1b"
+  },
+  "editions": {
+    "commit": "e8657592a2bc2eda04f9718858ebbf713584c74d",
+    "digests": {
+      "annotations": "aef80ea9a426bb6d053d34d0f0fc4e3f38fdbc0ac9214b7df7ad0bd1388a53c2",
+      "data": "fbc39e2d07bf7788d4a3ddf0ee03c3b4037bc65b06a494f2487b15ed45704ed2",
+      "sentences": "201650a89c7ef306aec79883edf26452aeb79d887083a5579d724b09fd4cac94"
+    }
   }
 }

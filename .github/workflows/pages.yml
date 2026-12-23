@@ -17,14 +17,21 @@ jobs:
           persist-credentials: false
       - id: version
         run: |
-          sha=$(jq -er '.commit | select(test("^[a-f0-9]{40}$"))' snapshot.json)
-          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          for name in commit editions.commit; do
+            sha=$(jq -er ".$name | select(test(\"^[a-f0-9]{40}$\"))" snapshot.json)
+            echo "${name%.commit}=$sha" >> "$GITHUB_OUTPUT"
+          done
       - uses: actions/checkout@v4
         with:
-          ref: ${{ steps.version.outputs.sha }}
+          ref: ${{ steps.version.outputs.commit }}
           path: corpus
           persist-credentials: false
-      - name: Vérifier les cinq inventaires et assembler Pages
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.version.outputs.editions }}
+          path: editions
+          persist-credentials: false
+      - name: Vérifier les inventaires et assembler Pages
         run: node assemble.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
